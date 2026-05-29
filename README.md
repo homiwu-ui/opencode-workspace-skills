@@ -110,6 +110,28 @@ skills/
 
 ---
 
+---
+## 🔄 對照原版 #07 懶人包
+
+| 編號 | 功能 | Claude Code 做法 | Opencode 可行？ | 說明 |
+|:----:|------|-----------------|:--------------:|------|
+| **0** | 環境檢查 | `git --version`, `gh auth status` 等 | ✅ | 同等，shell 指令都可用 |
+| **1** | 建 GDrive 總資料夾 | `mkdir -p` | ✅ | 同等 |
+| **2** | 建 CLAUDE.md + .gitignore | 寫入檔案 | ✅ | Opencode 也吃 CLAUDE.md |
+| **3** | git init + gh repo create + push | 標準 git + gh | ✅ | 同等 |
+| **4** | Obsidian 對應資料夾 + 工作筆記 | 本機 mkdir + 寫 md | ✅ | 有 obsidian MCP，更強 |
+| **5** | shutdown SKILL.md（收工） | `~/.claude-skills/shutdown/` | ✅ | 改放 `~/.config/opencode/skills/` |
+| **5.1** | startup SKILL.md（開工） | `~/.claude-skills/startup/` | ✅ | 同上，description 驅動 |
+| **5.2** | 重啟載入 skill | 關閉重啟 Claude Code | ✅ | Opencode 重啟即掃描 |
+| **5.5** | SessionEnd hook（安全網） | `settings.json hooks.SessionEnd` | ❌ | **Opencode 無 hooks 機制** |
+| **6** | 建工具子資料夾 | `mkdir -p tools/xxx/` | ✅ | 同等 |
+| **7** | 做第一個工具 + push + Pages | AI 寫 code + `gh` CLI | ✅ | 同等 |
+| **8** | 驗證收工流程 | 手動說「收工」測試 | ✅ | 依 description 觸發 |
+
+> **唯一缺項：SessionEnd hook** — Claude Code 關閉時自動 git commit 的安全網。Opencode 無對應 hooks 機制，忘記說「收工」就是真的沒同步。
+
+---
+
 ## ❌ Opencode 限制
 
 相較 Claude Code，Opencode 目前沒有以下機制：
